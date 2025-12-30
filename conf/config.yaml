@@ -1,0 +1,19 @@
+app:
+  name: "TODO-list"
+  env: "development"
+
+server:
+  port: 8080
+
+database:
+  host: "127.0.0.1"
+  port: 3306
+  name: "todo"
+  user: "todo_user"
+  password: "todopass"
+  charset: "utf8mb4"
+  loc: "Local"
+
+jwt:
+  secret: "a-very-strong-jwt-secret-key-for-todo-list"
+  expire: 7200  # 2小时（秒）
