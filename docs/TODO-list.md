@@ -42,11 +42,11 @@ POST /api/v1/users/register
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|body|body|object| 是 |none|
-|» username|body|string| 是 |用户名|
-|» password|body|string| 是 |密码|
+| 名称       | 位置 | 类型   | 必选 | 说明   |
+| ---------- | ---- | ------ | ---- | ------ |
+| body       | body | object | 是   | none   |
+| » username | body | string | 是   | 用户名 |
+| » password | body | string | 是   | 密码   |
 
 > 返回示例
 
@@ -54,7 +54,8 @@ POST /api/v1/users/register
 
 ```json
 {
-  "message": "注册成功"
+  "msg": "注册成功",
+  "status": 200
 }
 ```
 
@@ -62,30 +63,32 @@ POST /api/v1/users/register
 
 ```json
 {
-  "error": "用户名已存在"
+  "msg": "用户名已存在",
+  "status": 400
 }
 ```
 
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
-|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|none|Inline|
+| 状态码 | 状态码含义                                                       | 说明 | 数据模型 |
+| ------ | ---------------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)          | none | Inline   |
+| 400    | [Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» message|string|true|none||none|
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
 
 状态码 **400**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» error|string|true|none||none|
+| 名称    | 类型   | 必选 | 约束 | 中文名 | 说明 |
+| ------- | ------ | ---- | ---- | ------ | ---- |
+| » error | string | true | none |        | none |
 
 ## POST login
 
@@ -102,11 +105,11 @@ POST /api/v1/users/login
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|body|body|object| 是 |none|
-|» username|body|string| 是 |用户名|
-|» password|body|string| 是 |密码|
+| 名称       | 位置 | 类型   | 必选 | 说明   |
+| ---------- | ---- | ------ | ---- | ------ |
+| body       | body | object | 是   | none   |
+| » username | body | string | 是   | 用户名 |
+| » password | body | string | 是   | 密码   |
 
 > 返回示例
 
@@ -122,8 +125,6 @@ POST /api/v1/users/login
 }
 ```
 
-> 401 Response
-
 ```json
 {
   "msg": "密码错误",
@@ -131,30 +132,37 @@ POST /api/v1/users/login
 }
 ```
 
+```json
+{
+  "msg": "用户不存在",
+  "status": 401
+}
+```
+
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
-|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|none|Inline|
+| 状态码 | 状态码含义                                                      | 说明 | 数据模型 |
+| ------ | --------------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)         | none | Inline   |
+| 401    | [Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» data|object|true|none||none|
-|»» token|string|true|none||none|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » data   | object  | true | none |        | none |
+| »» token | string  | true | none |        | none |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
 
 状态码 **401**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
 
 # 事务模块
 
@@ -175,14 +183,14 @@ POST /api/v1/tasks
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|Authorization|header|string| 是 |none|
-|body|body|object| 是 |none|
-|» title|body|string| 是 |none|
-|» content|body|string| 是 |none|
-|» start_time|body|integer| 是 |none|
-|» end_time|body|integer| 是 |none|
+| 名称          | 位置   | 类型    | 必选 | 说明 |
+| ------------- | ------ | ------- | ---- | ---- |
+| Authorization | header | string  | 是   | none |
+| body          | body   | object  | 是   | none |
+| » title       | body   | string  | 是   | none |
+| » content     | body   | string  | 是   | none |
+| » start_time  | body   | integer | 是   | none |
+| » end_time    | body   | integer | 是   | none |
 
 > 返回示例
 
@@ -191,15 +199,14 @@ POST /api/v1/tasks
 ```json
 {
   "data": {
-    "ID": 7,
-    "CreatedAt": "2025-12-30T23:30:22.352+08:00",
-    "UpdatedAt": "2025-12-30T23:30:22.352+08:00",
-    "DeletedAt": null,
+    "id": 10,
     "title": "标题1",
     "content": "内容1",
     "status": 0,
     "start_time": 1703800000000,
-    "end_time": 1704000000000
+    "end_time": 1704000000000,
+    "created_at": "2025-12-31T11:49:03.175+08:00",
+    "updated_at": "2025-12-31T11:49:03.175+08:00"
   },
   "msg": "任务创建成功",
   "status": 200
@@ -208,28 +215,27 @@ POST /api/v1/tasks
 
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+| 状态码 | 状态码含义                                              | 说明 | 数据模型 |
+| ------ | ------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» data|object|true|none||none|
-|»» ID|integer|true|none||none|
-|»» CreatedAt|string|true|none||none|
-|»» UpdatedAt|string|true|none||none|
-|»» DeletedAt|null|true|none||none|
-|»» title|string|true|none||none|
-|»» content|string|true|none||none|
-|»» status|integer|true|none||none|
-|»» start_time|integer|true|none||none|
-|»» end_time|integer|true|none||none|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称          | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| ------------- | ------- | ---- | ---- | ------ | ---- |
+| » data        | object  | true | none |        | none |
+| »» id         | integer | true | none |        | none |
+| »» title      | string  | true | none |        | none |
+| »» content    | string  | true | none |        | none |
+| »» status     | integer | true | none |        | none |
+| »» start_time | integer | true | none |        | none |
+| »» end_time   | integer | true | none |        | none |
+| »» created_at | string  | true | none |        | none |
+| »» updated_at | string  | true | none |        | none |
+| » msg         | string  | true | none |        | none |
+| » status      | integer | true | none |        | none |
 
 ## GET 查
 
@@ -237,13 +243,13 @@ GET /api/v1/tasks
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|status|query|string| 否 |all / todo / done, 默认all|
-|q|query|string| 否 |关键词|
-|page|query|string| 否 |页码, 默认1|
-|page_size|query|string| 否 |页大小, 默认10, 最大50|
-|Authorization|header|string| 是 |none|
+| 名称          | 位置   | 类型   | 必选 | 说明                       |
+| ------------- | ------ | ------ | ---- | -------------------------- |
+| status        | query  | string | 否   | all / todo / done, 默认all |
+| q             | query  | string | 否   | 关键词                     |
+| page          | query  | string | 否   | 页码, 默认1                |
+| page_size     | query  | string | 否   | 页大小, 默认10, 最大50     |
+| Authorization | header | string | 是   | none                       |
 
 > 返回示例
 
@@ -251,57 +257,67 @@ GET /api/v1/tasks
 
 ```json
 {
-  "status": 0,
-  "msg": "string",
+  "status": 200,
+  "msg": "任务列表获取成功",
   "data": {
     "tasks": [
       {
-        "id": 0,
-        "title": "string",
-        "content": "string",
+        "id": 11,
+        "title": "标题2",
+        "content": "内容2",
         "status": 0,
-        "start_time": 0,
-        "end_time": 0,
-        "created_at": "string",
-        "updated_at": "string"
+        "start_time": 1703800000000,
+        "end_time": 1704000000000,
+        "created_at": "2025-12-31T11:52:46.739+08:00",
+        "updated_at": "2025-12-31T11:52:46.739+08:00"
+      },
+      {
+        "id": 10,
+        "title": "标题1",
+        "content": "内容1",
+        "status": 1,
+        "start_time": 1703800000000,
+        "end_time": 1704000000000,
+        "created_at": "2025-12-31T11:49:03.175+08:00",
+        "updated_at": "2025-12-31T11:51:51.48+08:00"
       }
     ],
-    "total": 0,
-    "page": 0,
-    "page_size": 0,
-    "total_page": 0
+    "total": 2,
+    "page": 1,
+    "page_size": 10,
+    "total_page": 1
   }
 }
 ```
 
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+| 状态码 | 状态码含义                                              | 说明 | 数据模型 |
+| ------ | ------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» status|integer|true|none||none|
-|» msg|string|true|none||none|
-|» data|object|true|none||none|
-|»» tasks|[object]|true|none||none|
-|»»» id|integer|true|none||none|
-|»»» title|string|true|none||none|
-|»»» content|string|true|none||none|
-|»»» status|integer|true|none||none|
-|»»» start_time|integer|true|none||none|
-|»»» end_time|integer|true|none||none|
-|»»» created_at|string|true|none||none|
-|»»» updated_at|string|true|none||none|
-|»» total|integer|true|none||none|
-|»» page|integer|true|none||none|
-|»» page_size|integer|true|none||none|
-|»» total_page|integer|true|none||none|
+| 名称           | 类型     | 必选 | 约束 | 中文名 | 说明 |
+| -------------- | -------- | ---- | ---- | ------ | ---- |
+| » status       | integer  | true | none |        | none |
+| » msg          | string   | true | none |        | none |
+| » data         | object   | true | none |        | none |
+| »» tasks       | [object] | true | none |        | none |
+| »»» id         | integer  | true | none |        | none |
+| »»» title      | string   | true | none |        | none |
+| »»» content    | string   | true | none |        | none |
+| »»» status     | integer  | true | none |        | none |
+| »»» start_time | integer  | true | none |        | none |
+| »»» end_time   | integer  | true | none |        | none |
+| »»» created_at | string   | true | none |        | none |
+| »»» updated_at | string   | true | none |        | none |
+| »» total       | integer  | true | none |        | none |
+| »» page        | integer  | true | none |        | none |
+| »» page_size   | integer  | true | none |        | none |
+| »» total_page  | integer  | true | none |        | none |
 
 ## DELETE 删（批量）
 
@@ -309,10 +325,10 @@ DELETE /api/v1/tasks
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|scope|query|string| 否 |all / todo / done |
-|Authorization|header|string| 是 |none|
+| 名称          | 位置   | 类型   | 必选 | 说明              |
+| ------------- | ------ | ------ | ---- | ----------------- |
+| scope         | query  | string | 否   | all / todo / done |
+| Authorization | header | string | 是   | none              |
 
 > 返回示例
 
@@ -321,29 +337,29 @@ DELETE /api/v1/tasks
 ```json
 {
   "data": {
-    "deleted_count": 0
+    "deleted_count": 1
   },
-  "msg": "string",
-  "status": 0
+  "msg": "任务批量删除成功",
+  "status": 200
 }
 ```
 
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+| 状态码 | 状态码含义                                              | 说明 | 数据模型 |
+| ------ | ------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» data|object|true|none||none|
-|»» deleted_count|integer|true|none||none|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称             | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| ---------------- | ------- | ---- | ---- | ------ | ---- |
+| » data           | object  | true | none |        | none |
+| »» deleted_count | integer | true | none |        | none |
+| » msg            | string  | true | none |        | none |
+| » status         | integer | true | none |        | none |
 
 ## PATCH 改（单个）
 
@@ -359,12 +375,12 @@ PATCH /api/v1/tasks/{id}/status
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|id|path|string| 是 |任务id|
-|Authorization|header|string| 是 |none|
-|body|body|object| 是 |none|
-|» status|body|integer| 是 |0未完成 1已完成|
+| 名称          | 位置   | 类型    | 必选 | 说明            |
+| ------------- | ------ | ------- | ---- | --------------- |
+| id            | path   | string  | 是   | 任务id          |
+| Authorization | header | string  | 是   | none            |
+| body          | body   | object  | 是   | none            |
+| » status      | body   | integer | 是   | 0未完成 1已完成 |
 
 > 返回示例
 
@@ -381,31 +397,33 @@ PATCH /api/v1/tasks/{id}/status
 
 ```json
 {
-  "error": "更新任务状态失败: 任务未找到或无权限"
+  "msg": "更新任务状态失败: 任务未找到或无权限",
+  "status": 500
 }
 ```
 
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
-|500|[Internal Server Error](https://tools.ietf.org/html/rfc7231#section-6.6.1)|none|Inline|
+| 状态码 | 状态码含义                                                                 | 说明 | 数据模型 |
+| ------ | -------------------------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)                    | none | Inline   |
+| 500    | [Internal Server Error](https://tools.ietf.org/html/rfc7231#section-6.6.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
 
 状态码 **500**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» error|string|true|none||none|
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
 
 ## PATCH 改（批量）
 
@@ -422,12 +440,12 @@ PATCH /api/v1/tasks/status
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|Authorization|header|string| 是 |none|
-|body|body|object| 是 |none|
-|» scope|body|string| 是 |all / todo / done|
-|» status|body|integer| 是 |0未完成 1已完成|
+| 名称          | 位置   | 类型    | 必选 | 说明              |
+| ------------- | ------ | ------- | ---- | ----------------- |
+| Authorization | header | string  | 是   | none              |
+| body          | body   | object  | 是   | none              |
+| » scope       | body   | string  | 是   | all / todo / done |
+| » status      | body   | integer | 是   | 0未完成 1已完成   |
 
 > 返回示例
 
@@ -436,7 +454,7 @@ PATCH /api/v1/tasks/status
 ```json
 {
   "data": {
-    "updated_count": 3
+    "updated_count": 1
   },
   "msg": "任务状态批量更新成功",
   "status": 200
@@ -445,20 +463,20 @@ PATCH /api/v1/tasks/status
 
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+| 状态码 | 状态码含义                                              | 说明 | 数据模型 |
+| ------ | ------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» data|object|true|none||none|
-|»» updated_count|integer|true|none||none|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称             | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| ---------------- | ------- | ---- | ---- | ------ | ---- |
+| » data           | object  | true | none |        | none |
+| »» updated_count | integer | true | none |        | none |
+| » msg            | string  | true | none |        | none |
+| » status         | integer | true | none |        | none |
 
 ## DELETE 删（单个）
 
@@ -466,10 +484,10 @@ DELETE /api/v1/tasks/{id}
 
 ### 请求参数
 
-|名称|位置|类型|必选|说明|
-|---|---|---|---|---|
-|id|path|string| 是 |任务id|
-|Authorization|header|string| 是 |none|
+| 名称          | 位置   | 类型   | 必选 | 说明   |
+| ------------- | ------ | ------ | ---- | ------ |
+| id            | path   | string | 是   | 任务id |
+| Authorization | header | string | 是   | none   |
 
 > 返回示例
 
@@ -482,20 +500,37 @@ DELETE /api/v1/tasks/{id}
 }
 ```
 
+> 500 Response
+
+```json
+{
+  "msg": "删除任务失败: 任务未找到或无权限",
+  "status": 500
+}
+```
+
 ### 返回结果
 
-|状态码|状态码含义|说明|数据模型|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|none|Inline|
+| 状态码 | 状态码含义                                                                 | 说明 | 数据模型 |
+| ------ | -------------------------------------------------------------------------- | ---- | -------- |
+| 200    | [OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)                    | none | Inline   |
+| 500    | [Internal Server Error](https://tools.ietf.org/html/rfc7231#section-6.6.1) | none | Inline   |
 
 ### 返回数据结构
 
 状态码 **200**
 
-|名称|类型|必选|约束|中文名|说明|
-|---|---|---|---|---|---|
-|» msg|string|true|none||none|
-|» status|integer|true|none||none|
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
+
+状态码 **500**
+
+| 名称     | 类型    | 必选 | 约束 | 中文名 | 说明 |
+| -------- | ------- | ---- | ---- | ------ | ---- |
+| » msg    | string  | true | none |        | none |
+| » status | integer | true | none |        | none |
 
 # 数据模型
 

@@ -3,7 +3,7 @@
 基于 Gin + GORM + MySQL + JWT 的待办事项管理 API
 
 ## 项目结构
-```text
+```
 .
 ├── api/            # Handler 层（处理 HTTP 请求）
 ├── service/        # Service 层（业务逻辑）

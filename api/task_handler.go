@@ -64,21 +64,21 @@ func CreateTask(c *gin.Context) {
 	//获取user_id
 	userID, exists := c.Get("user_id")
 	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "未授权"})
+		c.JSON(http.StatusUnauthorized, gin.H{"status": 401, "msg": "未授权"})
 		return
 	}
 
 	//解析请求体
 	var req CreateTaskRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "请求参数错误: " + err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "请求参数错误: " + err.Error()})
 		return
 	}
 
 	//调用service层创建任务
 	task, err := service.CreateTask(userID.(uint), req.Title, req.Content, req.StartTime, req.EndTime)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "创建任务失败: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": 500, "msg": "创建任务失败: " + err.Error()})
 		return
 	}
 
@@ -86,7 +86,16 @@ func CreateTask(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{
 		"status": 200,
 		"msg":    "任务创建成功",
-		"data":   task,
+		"data": TaskDTO{
+			ID:        task.ID,
+			Title:     task.Title,
+			Content:   task.Content,
+			Status:    task.Status,
+			StartTime: task.StartTime,
+			EndTime:   task.EndTime,
+			CreatedAt: task.CreatedAt,
+			UpdatedAt: task.UpdatedAt,
+		},
 	})
 }
 
@@ -95,7 +104,7 @@ func UpdateTaskStatus(c *gin.Context) {
 	//获取user_id
 	userID, exists := c.Get("user_id")
 	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "未授权"})
+		c.JSON(http.StatusUnauthorized, gin.H{"status": 401, "msg": "未授权"})
 		return
 	}
 
@@ -103,20 +112,20 @@ func UpdateTaskStatus(c *gin.Context) {
 	taskIDParam := c.Param("id")
 	var taskID uint
 	if _, err := fmt.Sscanf(taskIDParam, "%d", &taskID); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的任务ID"})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "无效的任务ID"})
 		return
 	}
 
 	//解析请求体
 	var req UpdateTaskStatusRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "请求参数错误: " + err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "请求参数错误: " + err.Error()})
 		return
 	}
 
 	//调用service层更新任务状态
 	if err := service.SetTaskStatus(userID.(uint), taskID, *req.Status); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "更新任务状态失败: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": 500, "msg": "更新任务状态失败: " + err.Error()})
 		return
 	}
 
@@ -132,27 +141,27 @@ func UpdateTasksStatusByScope(c *gin.Context) {
 	//获取user_id
 	userID, exists := c.Get("user_id")
 	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "未授权"})
+		c.JSON(http.StatusUnauthorized, gin.H{"status": 401, "msg": "未授权"})
 		return
 	}
 
 	//解析请求体
 	var req UpdateTasksStatusByScopeRequest
 	if err := c.ShouldBindJSON(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "请求参数错误: " + err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "请求参数错误: " + err.Error()})
 		return
 	}
 
 	//验证scope参数
 	if req.Scope != "all" && req.Scope != "todo" && req.Scope != "done" {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的scope参数"})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "无效的scope参数"})
 		return
 	}
 
 	//调用service层批量更新任务状态
 	updatedCount, err := service.SetTasksStatusByScope(userID.(uint), req.Scope, *req.Status)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "批量更新任务状态失败: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": 500, "msg": "批量更新任务状态失败: " + err.Error()})
 		return
 	}
 
@@ -169,14 +178,14 @@ func GetTasks(c *gin.Context) {
 	//获取user_id
 	userID, exists := c.Get("user_id")
 	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "未授权"})
+		c.JSON(http.StatusUnauthorized, gin.H{"status": 401, "msg": "未授权"})
 		return
 	}
 
 	//解析查询参数
 	var req GetTasksRequest
 	if err := c.ShouldBindQuery(&req); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "请求参数错误: " + err.Error()})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "请求参数错误: " + err.Error()})
 		return
 	}
 
@@ -191,7 +200,7 @@ func GetTasks(c *gin.Context) {
 	//调用service层获取任务列表
 	tasks, total, err := service.GetTasks(userID.(uint), req.Status, req.Q, req.Page, req.PageSize)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "获取任务列表失败: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": 500, "msg": "获取任务列表失败: " + err.Error()})
 		return
 	}
 	totalPage := (total + int64(req.PageSize) - 1) / int64(req.PageSize)
@@ -231,19 +240,19 @@ func DeleteTask(c *gin.Context) {
 	//获取user_id
 	userID, exists := c.Get("user_id")
 	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "未授权"})
+		c.JSON(http.StatusUnauthorized, gin.H{"status": 401, "msg": "未授权"})
 		return
 	}
 
 	var taskID uint
 	if _, err := fmt.Sscanf(c.Param("id"), "%d", &taskID); err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的任务ID"})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "无效的任务ID"})
 		return
 	}
 
 	//调用service层删除任务
 	if err := service.DeleteTask(userID.(uint), taskID); err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "删除任务失败: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": 500, "msg": "删除任务失败: " + err.Error()})
 		return
 	}
 
@@ -258,19 +267,19 @@ func DeleteTasksByScope(c *gin.Context) {
 	//获取user_id
 	userID, exists := c.Get("user_id")
 	if !exists {
-		c.JSON(http.StatusUnauthorized, gin.H{"error": "未授权"})
+		c.JSON(http.StatusUnauthorized, gin.H{"status": 401, "msg": "未授权"})
 		return
 	}
 	scope := c.Query("scope")
 	if scope != "all" && scope != "todo" && scope != "done" {
-		c.JSON(http.StatusBadRequest, gin.H{"error": "无效的scope参数"})
+		c.JSON(http.StatusBadRequest, gin.H{"status": 400, "msg": "无效的scope参数"})
 		return
 	}
 
 	//调用service层批量删除任务
 	deletedCount, err := service.DeleteTasksByScope(userID.(uint), scope)
 	if err != nil {
-		c.JSON(http.StatusInternalServerError, gin.H{"error": "批量删除任务失败: " + err.Error()})
+		c.JSON(http.StatusInternalServerError, gin.H{"status": 500, "msg": "批量删除任务失败: " + err.Error()})
 		return
 	}
 	c.JSON(http.StatusOK, gin.H{
